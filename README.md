@@ -2,7 +2,12 @@
 
 [Nederlands](README.nl.md)
 
+[Watch the local replay · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.mp4)
+· [Read the transcript](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.json)
+
 A caseworker and an assistant open the same case. The device needs review before the assistant can save a note. Count the writes after the review and after offboarding.
+
+![Local outcomes in order · identity-dynamic](walkthrough.en.gif)
 
 ## Run the case
 

@@ -2,7 +2,12 @@
 
 [English](README.md)
 
+[Bekijk de lokale proef · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.mp4)
+· [Lees de stappen](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.json)
+
 Een medewerker en een assistent openen hetzelfde dossier. De werkplek vereist een herbeoordeling. Controleer hoeveel notities na herstel en uitdiensttreding zijn opgeslagen.
+
+![De stappen van de lokale proef · identity-dynamic](walkthrough.nl.gif)
 
 ## Zelf uitvoeren
 
