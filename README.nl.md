@@ -1,4 +1,4 @@
-![Oomny · Dynamische autorisatie](assets/cover.nl.svg)
+![Lindevoort · Dynamische autorisatie](assets/cover.nl.svg)
 
 # Mag de assistent nog een notitie opslaan?
 

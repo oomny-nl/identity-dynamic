@@ -1,4 +1,4 @@
-![Oomny · Dynamic authorization](assets/cover.en.svg)
+![Lindevoort · Dynamic authorization](assets/cover.en.svg)
 
 # Can the assistant still save a note?
 
