@@ -44,7 +44,7 @@ Keycloak service accounts stand in for the actors, including people. The demo co
 
 ## Local test results
 
-The local run passed 8 tests and produced these decisions.
+The local run passed 9 tests and produced these decisions.
 
 ```text
 01  ALLOW  The caseworker opens the assigned case.

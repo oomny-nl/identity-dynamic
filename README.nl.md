@@ -45,7 +45,7 @@ Keycloak gebruikt lokale serviceaccounts als testidentiteiten, ook voor menselij
 
 ## Lokale testresultaten
 
-De lokale run leverde 8 geslaagde tests en de volgende uitkomsten op.
+De lokale run leverde 9 geslaagde tests en de volgende uitkomsten op.
 
 ```text
 01  JA     De medewerker opent het dossier.

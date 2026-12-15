@@ -104,6 +104,10 @@ const locale=document.querySelector('select');
 locale.value=location.hash==='#nl'?'nl':'en';
 const buttons=[...document.querySelectorAll('button')];
 const labels={
+'caseworker-7':['Caseworker 7','Medewerker 7'],
+'agent-4':['Assistant 4','Assistent 4'],
+assigned_and_compliant:['Assigned · approved','Toegewezen · goedgekeurd'],
+review_required:['Review required','Controle nodig'],
 brand:['Case desk   /   Synthetic data','Dossierportaal   /   Fictieve gegevens'],
 title:['C-17   /   Housing benefit','C-17   /   Woonkostentoeslag'],
 file:['Case notes','Dossiernotities'],draft:['Draft note','Conceptnotitie'],
@@ -142,7 +146,7 @@ function render(){
  }
  $('text').textContent=state.opened?say('text'):'••••••••••••••••••••••';
  $('count').textContent=state.notes+' '+say('count');
- $('actor').textContent=state.actor;
+ $('actor').textContent=say(state.actor);
  status('risk',state.device==='review'?'alert':'normal',state.device!=='review');
  status('owner',state.active?'active':'inactive',state.active);
  $('notice').textContent=say(pending?'busy':notice);
@@ -166,7 +170,7 @@ function render(){
  if(!historyRows.length)$('log').textContent=say('waiting');
  for(const line of historyRows.slice(-3).reverse()){
   const row=document.createElement('div');row.className='event';
-  const values=[line.n,line.actor,say(line.action),line.rule,'HTTP '+line.status];
+  const values=[line.n,say(line.actor),say(line.action),say(line.rule),'HTTP '+line.status];
   ['b','span','span','code','span'].forEach((tag,i)=>{
    const cell=document.createElement(tag);cell.textContent=values[i];
    if(i===4)cell.className='tag '+(line.status===200?'good':'bad');

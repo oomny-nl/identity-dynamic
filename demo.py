@@ -60,7 +60,7 @@ async def tool_call(client: TestClient, case: str, action: str) -> dict:
 
     @server.tool()
     def case_action(case_id: str, operation: str) -> str:
-        """Read a case or save a note within the current mandate."""
+        """Read a case or save a note within the delegated scope."""
         response = client.post(f"/cases/{case_id}/{operation}")
         if response.status_code not in (200, 403):
             raise RuntimeError(f"Case API returned {response.status_code}")
