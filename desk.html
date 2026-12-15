@@ -4,71 +4,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lindevoort · C-17</title>
 <style>
+:root{--ink:#172b3b;--blue:#17436d;--link:#005f92;--line:#cbd9e3;--soft:#eef5fa}
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5f8;color:#132f43;font:17px/1.48 system-ui,sans-serif}
-header{background:#122f45;color:#fff}
-.bar,main{max-width:1220px;margin:auto;padding:0 36px}
-.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.bar{min-height:74px}
-.bar b{font-size:21px;letter-spacing:-.4px}
-.bar small{margin-right:auto;opacity:.8}
-main{padding-block:26px}
-h1,h2,p{margin:0;letter-spacing:-.035em}
-h1{font-size:34px;line-height:1.28}
-h2{font-size:21px}
-small,.meta{font-size:15px;color:#51697b}
-header small{color:white}
-button,select{cursor:pointer;font:inherit;font-weight:600;background:white;color:#174c85;
- border:1px solid #b6c6d6;border-radius:7px;padding:10px 15px}
-button:disabled{opacity:.52;cursor:default}
-button:not(:disabled):hover{background:#e5f0ff;border-color:#1b68c9}
-button:focus-visible,select:focus-visible{outline:3px solid #d88d08;outline-offset:3px}
-button.primary{color:white;background:#155bb5;border-color:#155bb5}
-button.primary:not(:disabled):hover{background:#0b4085}
-select,header button{padding:6px 12px;color:white;background:#122f45;border-color:#658196}
-header button:not(:disabled):hover{background:#265172}
-.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;margin-top:22px}
-article,aside,.history{background:white;border:1px solid #d4dfe8;border-radius:13px;
- padding:23px 26px;box-shadow:0 3px 4px #0e223306}
-hr{border:none;border-top:1px solid #e0e6eb;margin:17px 0}
-#notice{background:#e9f1fb;color:#123e70;border-left:5px solid #2777d7;padding:15px 20px;
- border-radius:4px;margin-top:20px;min-height:56px;font-weight:600}
-#notice.bad,.bad{background:#ffede9;color:#9e291c;border-color:#bb3923}
-#notice.good,.good{background:#e0f6ef;color:#076447;border-color:#088262}
-.tag{padding:4px 11px;font-weight:600;font-size:15px;border-radius:6px;white-space:nowrap}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 Arial,sans-serif}
+.bar,.heading,main{max-width:1220px;margin:auto;padding-inline:36px}
+.bar,.row,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:72px}
+.bar b{font-size:25px;letter-spacing:-.7px;color:var(--blue);display:flex;align-items:center;gap:8px}
+.bar small{margin-right:auto;border-left:1px solid var(--line);padding-left:16px}
+.band{color:white;background:var(--blue);border-top-right-radius:48px}
+.heading{min-height:82px;padding-block:12px}
+main{padding-block:20px}
+h1,h2,p{margin:0}
+h1{font-size:31px;line-height:1.2}
+h2{font-size:23px;line-height:1.3;color:var(--blue)}
+small,.meta{font-size:16px;color:#425969}
+button,select{cursor:pointer;font:inherit;font-weight:bold;color:var(--link);
+ border:1px solid var(--link);background:#fff;border-radius:3px;padding:8px 14px;min-height:44px}
+button:disabled{background:#e5e9ec;color:#526373;border-color:#cdd7de;cursor:default}
+button:not(:disabled):hover{background:#d9ebf6;text-decoration:underline}
+button:focus-visible,select:focus-visible{outline:3px solid #151f29;outline-offset:3px}
+button.primary:enabled{color:white;background:var(--link)}
+button.primary:enabled:hover{background:#123a5e}
+select,header button{font-weight:normal;border-color:#9bb2c2}
+header button{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:32px;margin-top:20px}
+article{padding:16px 0}
+aside{padding:16px 24px;background:var(--soft)}
+hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+#notice{background:#e5f1f8;color:#123e65;border-left:5px solid var(--link);
+ padding:12px 16px;min-height:50px;font-weight:bold}
+#notice.bad,.bad{background:#fce8e7;color:#92221c;border-color:#b5261b}
+#notice.good,.good{background:#e3f3ec;color:#135f45;border-color:#167455}
+.tag{padding:4px 10px;font-weight:bold;font-size:15px;white-space:nowrap}
+#owner{background:white}
 .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.note{padding:17px 16px;background:#f4f7fb;margin:14px 0;border-radius:7px;
- min-height:72px;border:1px dashed #b5c5d4}
-#entries{font-size:16px;margin-top:16px;max-height:80px;overflow:auto}
-#entries:empty{margin:0}
-.entry{border-left:3px solid #00805c;padding-left:12px;margin:6px 0}
-#signals{margin:18px 0}
-#signals div{margin-top:11px}
-.history{margin-top:20px;padding-block:16px}
-#log{margin-top:10px;font-size:15px}
-.event{display:grid;grid-template-columns:50px 1fr 1.15fr 1.25fr 90px;align-items:center;
- gap:8px;min-height:42px;border-top:1px solid #e5ebef}
+.note{padding:16px;border:1px solid #91a7b5;margin:8px 0 16px;min-height:76px}
+#entries{max-height:76px;overflow:auto}
+.entry{border-left:3px solid #147253;padding-left:12px;margin:6px 0}
+#signals{margin:16px 0}
+#signals div{margin-top:8px}
+.history{margin-top:20px;border-top:2px solid var(--blue);padding-block:16px}
+#log{margin-top:12px;font-size:16px}
+.event{display:grid;grid-template-columns:48px 1fr 1.15fr 1.35fr 96px;align-items:center;
+ gap:8px;min-height:44px;border-top:1px solid var(--line)}
 .event b{font-variant-numeric:tabular-nums}
-.event code{font-size:14px}
+.event code{font:inherit}
 .event .tag{text-align:center}
-svg{vertical-align:middle;margin-right:10px}
-@media(max-width:850px){
-.grid{grid-template-columns:1fr}
-.bar,main{padding:16px}.bar{flex-wrap:wrap}.bar small{display:none}
-article,aside,.history{padding:16px}
-.event{grid-template-columns:1fr 1fr;gap:6px;padding:10px 0}
-.event b{display:none}
-h1{font-size:26px}.row{flex-wrap:wrap}
+@media(max-width:900px){
+ .grid{grid-template-columns:1fr;gap:8px}
+ .bar,main,.heading{padding:16px}
+ .bar,.heading,.row{flex-wrap:wrap}
+ .bar{gap:8px}
+ .bar b{font-size:21px}
+ .bar small{order:4;flex-basis:100%;border:0;padding:0}
+ .bar button,.bar select{padding-inline:6px;font-size:16px}
+ article,aside{padding-block:16px}
+ aside{padding-inline:16px}
+ .event{grid-template-columns:1fr 1fr;gap:8px;padding:12px 0}
+ .event b{display:none}
+ .event span,.event code{overflow-wrap:anywhere}
+ h1{font-size:26px}
+ .actions{gap:8px}
+ .tag{white-space:normal}
 }
 </style>
-<header><div class="bar"><b><svg width="32" height="32" viewBox="0 0 32 32" fill="none"
- stroke="#91dacd" stroke-width="2.5"><path d="M2 12L16 4L30 12H2M6 16V25M13 16V25M20 16V25M27 16V25M2 28H30"/></svg>Lindevoort</b>
+<header><div class="bar"><b><svg aria-hidden="true" viewBox="0 0 52 32" width="46" height="32" fill="none" stroke-width="6">
+<circle cx="16" cy="16" r="12" stroke="#154873"/>
+<circle cx="36" cy="16" r="12" stroke="#0075a9"/>
+</svg>Oomny</b>
 <small id="brand"></small>
 <button data-action="reset"></button>
 <select aria-label="Language / Taal"><option value="en">English</option>
-<option value="nl">Nederlands</option></select></div></header>
+<option value="nl">Nederlands</option></select></div>
+<div class="band"><div class="heading"><h1 id="title"></h1><span id="owner" class="tag"></span></div></div>
+</header>
 <main>
-<div class="row"><h1 id="title"></h1><span id="owner" class="tag"></span></div>
 <div role="status" id="notice"></div>
 <div class="grid">
 <article>
@@ -108,7 +119,7 @@ const labels={
 'agent-4':['Assistant 4','Assistent 4'],
 assigned_and_compliant:['Assigned · approved','Toegewezen · goedgekeurd'],
 review_required:['Review required','Controle nodig'],
-brand:['Case desk   /   Synthetic data','Dossierportaal   /   Fictieve gegevens'],
+brand:['Lindevoort   /   Case desk   /   Synthetic data','Lindevoort   /   Dossierportaal   /   Fictieve gegevens'],
 title:['C-17   /   Housing benefit','C-17   /   Woonkostentoeslag'],
 file:['Case notes','Dossiernotities'],draft:['Draft note','Conceptnotitie'],
 text:['The applicant supplied the requested documents.','De aanvrager heeft de gevraagde stukken aangeleverd.'],
@@ -118,7 +129,7 @@ open:['Open case','Dossier openen'],delegate:['Assign assistant','Assistent inze
 write:['Save note','Notitie opslaan'],risk:['Raise risk','Risico verhogen'],
 review:['Confirm review','Controle afronden'],leave:['End employment','Uit dienst melden'],
 reset:['Reset','Opnieuw'],normal:['Compliant','Goedgekeurd'],alert:['Review required','Controle nodig'],
-active:['●  Caseworker signed in','●  Medewerker ingelogd'],inactive:['Owner departed','Eigenaar uit dienst'],
+active:['Caseworker signed in','Medewerker ingelogd'],inactive:['Owner departed','Eigenaar uit dienst'],
 count:['saved','opgeslagen'],waiting:['Waiting for the first case action.','Wacht op de eerste dossierhandeling.'],
 busy:['Checking…','Controleren…'],
 start:['Open case C-17 to check the assignment.','Open dossier C-17 om de toewijzing te controleren.'],
