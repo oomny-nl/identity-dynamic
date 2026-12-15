@@ -1,5 +1,6 @@
 *
 !*.py
+!desk.html
 !pyproject.toml
 !*.json
 !*.rego

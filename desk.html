@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindevoort · C-17</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;color:#132f43;font:17px/1.48 system-ui,sans-serif}
+header{background:#122f45;color:#fff}
+.bar,main{max-width:1220px;margin:auto;padding:0 36px}
+.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar{min-height:74px}
+.bar b{font-size:21px;letter-spacing:-.4px}
+.bar small{margin-right:auto;opacity:.8}
+main{padding-block:26px}
+h1,h2,p{margin:0;letter-spacing:-.035em}
+h1{font-size:34px;line-height:1.28}
+h2{font-size:21px}
+small,.meta{font-size:15px;color:#51697b}
+header small{color:white}
+button,select{cursor:pointer;font:inherit;font-weight:600;background:white;color:#174c85;
+ border:1px solid #b6c6d6;border-radius:7px;padding:10px 15px}
+button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):hover{background:#e5f0ff;border-color:#1b68c9}
+button:focus-visible,select:focus-visible{outline:3px solid #d88d08;outline-offset:3px}
+button.primary{color:white;background:#155bb5;border-color:#155bb5}
+button.primary:not(:disabled):hover{background:#0b4085}
+select,header button{padding:6px 12px;color:white;background:#122f45;border-color:#658196}
+header button:not(:disabled):hover{background:#265172}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;margin-top:22px}
+article,aside,.history{background:white;border:1px solid #d4dfe8;border-radius:13px;
+ padding:23px 26px;box-shadow:0 3px 4px #0e223306}
+hr{border:none;border-top:1px solid #e0e6eb;margin:17px 0}
+#notice{background:#e9f1fb;color:#123e70;border-left:5px solid #2777d7;padding:15px 20px;
+ border-radius:4px;margin-top:20px;min-height:56px;font-weight:600}
+#notice.bad,.bad{background:#ffede9;color:#9e291c;border-color:#bb3923}
+#notice.good,.good{background:#e0f6ef;color:#076447;border-color:#088262}
+.tag{padding:4px 11px;font-weight:600;font-size:15px;border-radius:6px;white-space:nowrap}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.note{padding:17px 16px;background:#f4f7fb;margin:14px 0;border-radius:7px;
+ min-height:72px;border:1px dashed #b5c5d4}
+#entries{font-size:16px;margin-top:16px;max-height:80px;overflow:auto}
+#entries:empty{margin:0}
+.entry{border-left:3px solid #00805c;padding-left:12px;margin:6px 0}
+#signals{margin:18px 0}
+#signals div{margin-top:11px}
+.history{margin-top:20px;padding-block:16px}
+#log{margin-top:10px;font-size:15px}
+.event{display:grid;grid-template-columns:50px 1fr 1.15fr 1.25fr 90px;align-items:center;
+ gap:8px;min-height:42px;border-top:1px solid #e5ebef}
+.event b{font-variant-numeric:tabular-nums}
+.event code{font-size:14px}
+.event .tag{text-align:center}
+svg{vertical-align:middle;margin-right:10px}
+@media(max-width:850px){
+.grid{grid-template-columns:1fr}
+.bar,main{padding:16px}.bar{flex-wrap:wrap}.bar small{display:none}
+article,aside,.history{padding:16px}
+.event{grid-template-columns:1fr 1fr;gap:6px;padding:10px 0}
+.event b{display:none}
+h1{font-size:26px}.row{flex-wrap:wrap}
+}
+</style>
+<header><div class="bar"><b><svg width="32" height="32" viewBox="0 0 32 32" fill="none"
+ stroke="#91dacd" stroke-width="2.5"><path d="M2 12L16 4L30 12H2M6 16V25M13 16V25M20 16V25M27 16V25M2 28H30"/></svg>Lindevoort</b>
+<small id="brand"></small>
+<button data-action="reset"></button>
+<select aria-label="Language / Taal"><option value="en">English</option>
+<option value="nl">Nederlands</option></select></div></header>
+<main>
+<div class="row"><h1 id="title"></h1><span id="owner" class="tag"></span></div>
+<div role="status" id="notice"></div>
+<div class="grid">
+<article>
+<div class="row"><h2 id="file"></h2><span class="meta" id="count"></span></div>
+<div id="entries"></div>
+<hr>
+<div class="meta" id="draft"></div><div class="note" id="text"></div>
+<div class="actions">
+<button class="primary" data-action="open"></button>
+<button data-action="delegate"></button>
+<button class="primary" data-action="write"></button>
+</div>
+</article>
+<aside>
+<h2 id="context"></h2>
+<div id="signals">
+<div class="row"><span id="by"></span><b id="actor"></b></div>
+<div class="row"><span id="device"></span><span id="risk" class="tag"></span></div>
+</div><hr>
+<div class="actions">
+<button data-action="risk"></button><button data-action="review"></button>
+<button data-action="leave"></button>
+</div>
+</aside>
+</div>
+<section class="history"><div class="row"><h2 id="trail"></h2>
+<small>MCP → FastAPI → OpenFGA + OPA</small></div>
+<div id="log"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const locale=document.querySelector('select');
+locale.value=location.hash==='#nl'?'nl':'en';
+const buttons=[...document.querySelectorAll('button')];
+const labels={
+brand:['Case desk   /   Synthetic data','Dossierportaal   /   Fictieve gegevens'],
+title:['C-17   /   Housing benefit','C-17   /   Woonkostentoeslag'],
+file:['Case notes','Dossiernotities'],draft:['Draft note','Conceptnotitie'],
+text:['The applicant supplied the requested documents.','De aanvrager heeft de gevraagde stukken aangeleverd.'],
+context:['Test controls','Proefinstellingen'],by:['Acting as','Handelend als'],
+device:['Workstation','Werkplek'],trail:['Decision log','Beslislogboek'],
+open:['Open case','Dossier openen'],delegate:['Assign assistant','Assistent inzetten'],
+write:['Save note','Notitie opslaan'],risk:['Raise risk','Risico verhogen'],
+review:['Confirm review','Controle afronden'],leave:['End employment','Uit dienst melden'],
+reset:['Reset','Opnieuw'],normal:['Compliant','Goedgekeurd'],alert:['Review required','Controle nodig'],
+active:['●  Caseworker signed in','●  Medewerker ingelogd'],inactive:['Owner departed','Eigenaar uit dienst'],
+count:['saved','opgeslagen'],waiting:['Waiting for the first case action.','Wacht op de eerste dossierhandeling.'],
+busy:['Checking…','Controleren…'],
+start:['Open case C-17 to check the assignment.','Open dossier C-17 om de toewijzing te controleren.'],
+opened:['Case opened. Assign the assistant to read the same case.','Dossier geopend. Laat de assistent hetzelfde dossier lezen.'],
+agent:['The assistant can read C-17. Raise the risk before saving.','De assistent mag C-17 lezen. Verhoog het risico vóór het opslaan.'],
+danger:['The workstation needs review. Try saving the note.','De werkplek vereist controle. Probeer de notitie op te slaan.'],
+blocked:['Save refused. The draft is intact. Review the workstation first.','Opslaan geweigerd. Het concept blijft staan. Controleer eerst de werkplek.'],
+reviewed:['Review complete. Try saving the same note again.','Controle afgerond. Probeer dezelfde notitie opnieuw op te slaan.'],
+saved:['Note saved in C-17. End employment to check the next request.','Notitie opgeslagen in C-17. Meld de medewerker uit dienst en probeer het opnieuw.'],
+departed:['The owner left. Try saving another note.','De eigenaar is uit dienst. Probeer nog een notitie op te slaan.'],
+stopped:['Save refused. The owner has left. The saved notes are unchanged.','Opslaan geweigerd. De eigenaar is uit dienst. De opgeslagen notities zijn ongewijzigd.'],
+denied:['Access refused. Check the decision log.','Toegang geweigerd. Bekijk het beslislogboek.'],
+error:['No confirmed result. Check the local lab and reload.','Geen bevestigde uitkomst. Controleer de lokale demo en herlaad de pagina.']
+};
+const say=k=>labels[k][locale.value==='nl'?1:0];
+let state,notice='start',tone='',historyRows=[],pending=false;
+function status(id,label,ok){
+ $(id).textContent=say(label);
+ $(id).className='tag '+(ok?'good':'bad');
+}
+function render(){
+ document.documentElement.lang=locale.value;
+ for(const id of ['brand','title','file','draft','context','by','device','trail']){
+  $(id).textContent=say(id);
+ }
+ $('text').textContent=state.opened?say('text'):'••••••••••••••••••••••';
+ $('count').textContent=state.notes+' '+say('count');
+ $('actor').textContent=state.actor;
+ status('risk',state.device==='review'?'alert':'normal',state.device!=='review');
+ status('owner',state.active?'active':'inactive',state.active);
+ $('notice').textContent=say(pending?'busy':notice);
+ $('notice').className=tone;
+ $('entries').replaceChildren();
+ for(let i=state.notes;i>Math.max(0,state.notes-2);i--){
+  const item=document.createElement('div');
+  item.className='entry';item.textContent='#'+i+'   '+say('text');
+  $('entries').append(item);
+ }
+ const disabled={open:state.opened,delegate:!state.opened||state.actor==='agent-4',
+  risk:!state.opened||state.device==='review',review:state.device!=='review',
+  leave:!state.opened||!state.active,write:!state.opened};
+ for(const b of buttons){
+  const k=b.dataset.action;
+  b.textContent=say(k);
+  b.disabled=pending||!!disabled[k];
+  b.hidden=k==='open'&&state.opened;
+ }
+ $('log').replaceChildren();
+ if(!historyRows.length)$('log').textContent=say('waiting');
+ for(const line of historyRows.slice(-3).reverse()){
+  const row=document.createElement('div');row.className='event';
+  const values=[line.n,line.actor,say(line.action),line.rule,'HTTP '+line.status];
+  ['b','span','span','code','span'].forEach((tag,i)=>{
+   const cell=document.createElement(tag);cell.textContent=values[i];
+   if(i===4)cell.className='tag '+(line.status===200?'good':'bad');
+   row.append(cell);
+  });
+  $('log').append(row);
+ }
+}
+async function request(action){
+ if(pending)return;
+ pending=true;if(state)render();
+ try{
+  const result=action?await fetch('/step/'+action,{method:'POST',headers:{'X-Lab':'lindevoort'}})
+                     :await fetch('/state',{cache:'no-store'});
+  if(![200,403].includes(result.status))throw Error('no decision');
+  const data=await result.json();
+  state=data;
+  if(action==='reset')historyRows=[];
+  if(data.status)historyRows.push({...data,action,n:historyRows.length+1});
+  notice=({open:'opened',delegate:'agent',write:'saved',risk:'danger',review:'reviewed',
+           leave:'departed'})[action]||'start';
+  if(result.status===403)notice=action!=='write'?'denied':!data.active?'stopped':
+    data.device==='review'?'blocked':'denied';
+  tone=result.status===403?'bad':data.status===200?'good':'';
+ }catch(error){notice='error';tone='bad';console.error(error);}
+ finally{
+  pending=false;
+  if(state)render();
+  else $('notice').textContent=say('error');
+ }
+}
+buttons.forEach(b=>b.onclick=()=>request(b.dataset.action));
+locale.onchange=()=>{location.hash=locale.value;if(state)render();};
+request();
+</script></html>

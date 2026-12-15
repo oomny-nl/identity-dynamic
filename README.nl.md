@@ -2,12 +2,25 @@
 
 [English](README.md)
 
-[Bekijk de lokale proef · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.mp4)
+[Bekijk de dossierdemo · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.mp4)
 · [Lees de stappen](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.json)
 
 Een medewerker en een assistent openen hetzelfde dossier. De werkplek vereist een herbeoordeling. Controleer hoeveel notities na herstel en uitdiensttreding zijn opgeslagen.
 
 ![De stappen van de lokale proef · identity-dynamic](walkthrough.nl.gif)
+
+## Zelf klikken
+
+Start `make desk` en open [het lokale dossier](http://127.0.0.1:8787/#nl).
+Open C-17 en zet de assistent in. Verhoog het risico en klik op **Notitie opslaan**.
+De teller blijft op nul. Rond de controle af en probeer het opnieuw. Nu zie je één notitie.
+Meld de medewerker uit dienst en probeer nogmaals op te slaan. De teller blijft op één.
+
+Het scherm deelt één fictieve werkplek tussen alle tabbladen. Het is alleen bedoeld
+voor de eigen machine. De instellingen simuleren personeels- en werkpleksignalen.
+Elke lees- en schrijfactie roept de echte lokale MCP-tool en dossier-API aan.
+De video toont acht handelingen met leestijd tussen de klikken. De browser toont de
+laatste drie beslissingen. Stop met Ctrl+C en draai `make down`.
 
 ## Zelf uitvoeren
 
@@ -32,7 +45,7 @@ Keycloak gebruikt lokale serviceaccounts als testidentiteiten, ook voor menselij
 
 ## Lokale testresultaten
 
-De lokale run leverde 7 geslaagde tests en de volgende uitkomsten op.
+De lokale run leverde 8 geslaagde tests en de volgende uitkomsten op.
 
 ```text
 01  JA     De medewerker opent het dossier.

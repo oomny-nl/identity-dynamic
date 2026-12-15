@@ -2,12 +2,24 @@
 
 [Nederlands](README.nl.md)
 
-[Watch the local replay · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.mp4)
+[Watch the caseworker demo · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.mp4)
 · [Read the transcript](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.json)
 
 A caseworker and an assistant open the same case. The device needs review before the assistant can save a note. Count the writes after the review and after offboarding.
 
 ![Local outcomes in order · identity-dynamic](walkthrough.en.gif)
+
+## Try the case desk
+
+Run `make desk`, then open the [local case](http://127.0.0.1:8787/).
+Open C-17 and assign the assistant. Raise the risk and click **Save note**.
+The counter stays at zero. Confirm the review and try again. One note appears.
+End employment and retry. The counter stays at one.
+
+All tabs share one fictional desk. Use it on your own machine only. The buttons simulate
+staff changes and device signals. Each read or write calls the actual local MCP tool and
+case API. The video shows eight actions with pauses for reading. The log shows the
+three latest decisions. Press Ctrl+C and run `make down` to stop.
 
 ## Run the case
 
@@ -32,7 +44,7 @@ Keycloak service accounts stand in for the actors, including people. The demo co
 
 ## Local test results
 
-The local run passed 7 tests and produced these decisions.
+The local run passed 8 tests and produced these decisions.
 
 ```text
 01  ALLOW  The caseworker opens the assigned case.
