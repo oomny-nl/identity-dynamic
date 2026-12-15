@@ -1,11 +1,12 @@
-# Mag een agent nog schrijven als het werkplekrisico verandert?
+![Oomny · Dynamische autorisatie](assets/cover.nl.svg)
 
-[English](README.md)
+# Mag de assistent nog een notitie opslaan?
 
-[Bekijk de dossierdemo · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.mp4)
-· [Lees de stappen](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.json)
+[English](README.md) · [Alle demo’s](https://github.com/oomny-nl/identity-2027/blob/main/README.nl.md)
 
 Een medewerker en een assistent openen hetzelfde dossier. De werkplek vereist een herbeoordeling. Controleer hoeveel notities na herstel en uitdiensttreding zijn opgeslagen.
+
+[Bekijk de dossierdemo · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.mp4) · [Lees de stappen](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.json)
 
 ![De stappen van de lokale proef · identity-dynamic](walkthrough.nl.gif)
 

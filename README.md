@@ -1,11 +1,12 @@
-# Can an agent still write after a device risk change?
+![Oomny · Dynamic authorization](assets/cover.en.svg)
 
-[Nederlands](README.nl.md)
+# Can the assistant still save a note?
 
-[Watch the caseworker demo · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.mp4)
-· [Read the transcript](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.json)
+[Nederlands](README.nl.md) · [All demos](https://github.com/oomny-nl/identity-2027)
 
 A caseworker and an assistant open the same case. The device needs review before the assistant can save a note. Count the writes after the review and after offboarding.
+
+[Watch the caseworker demo · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.mp4) · [Read the transcript](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.json)
 
 ![Local outcomes in order · identity-dynamic](walkthrough.en.gif)
 
