@@ -58,8 +58,15 @@ The local run passed 9 tests and produced these decisions.
 
 Use `FORMAT=json make demo` for one JSON record per step. Unexpected outcomes stop the demo. `make down` removes the disposable lab.
 
-## Untested integrations
+## What did Microsoft Entra show?
 
-Entra Conditional Access, ID Protection, Azure Container Apps, Okta Adaptive MFA.
+Conditional Access **What If** matched the report-only policy at high risk.
+It skipped the policy at low and medium risk. On 16 December 2026, both
+Identity Protection queries (`riskyUsers` and `riskDetections`) returned HTTP 200.
+
+The blocked write above runs locally. We still need to test a risk change during
+a live session, enforcement in Azure Container Apps and Okta Adaptive MFA.
+
+[See the measurements and limitations](https://github.com/oomny-nl/identity-2027/blob/main/PLATFORMS.md)
 
 IAM 2027 · Trends 1, 4, 6, 7 · [Apache-2.0](LICENSE)

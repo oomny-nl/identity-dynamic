@@ -59,8 +59,17 @@ De lokale run leverde 9 geslaagde tests en de volgende uitkomsten op.
 
 Met `FORMAT=json make demo` krijg je één JSON-regel per stap. Een onverwachte uitkomst stopt de demo. `make down` verwijdert de lokale demo-omgeving.
 
-## Nog niet gevalideerd
+## Wat liet Microsoft Entra zien?
 
-Entra Conditional Access, ID Protection, Azure Container Apps, Okta Adaptive MFA.
+Volgens **What If** gold de regel voor Conditional Access alleen bij hoog risico.
+De regel stond in rapportagemodus. Bij laag en gemiddeld risico sloeg Microsoft
+de regel over. Op 16 december 2026 gaven beide API’s van Identity Protection
+(`riskyUsers` en `riskDetections`) HTTP 200.
+
+De schrijfopdracht hierboven wordt lokaal geweigerd. We moeten nog testen hoe de
+applicatie in Azure Container Apps reageert als het risico tijdens een echte sessie
+verandert. Ook de proef met Okta Adaptive MFA staat nog open.
+
+[Bekijk de metingen en beperkingen](https://github.com/oomny-nl/identity-2027/blob/main/PLATFORMS.nl.md)
 
 IAM 2027 · Trends 1, 4, 6, 7 · [Apache-2.0](LICENSE)
