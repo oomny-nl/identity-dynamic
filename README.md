@@ -2,13 +2,13 @@
 
 # Can the assistant still save a note?
 
-[Nederlands](README.nl.md) · [All demos](https://github.com/oomny-nl/identity-2027)
+[Nederlands](README.nl.md) · [All demos](https://github.com/oomny-nl)
 
 A caseworker and an assistant open the same case. The device needs review before the assistant can save a note. Count the writes after the review and after offboarding.
 
-[Watch the caseworker demo · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.mp4) · [Read the transcript](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.en.json)
+[Watch the caseworker demo · 64 s](walkthroughs/identity-dynamic.en.mp4) · [Read the transcript](walkthroughs/identity-dynamic.en.md)
 
-![Local outcomes in order · identity-dynamic](walkthrough.en.gif)
+[![Local outcomes in order · identity-dynamic](walkthrough.en.gif)](walkthroughs/identity-dynamic.en.mp4)
 
 ## Try the case desk
 
@@ -73,6 +73,6 @@ the user and verified a passkey. The client verified the signed ID token and MFA
 The blocked write above runs locally. A risk change during an active cloud session
 and enforcement in Azure Container Apps remain untested.
 
-[See the measurements and limitations](https://github.com/oomny-nl/identity-2027/blob/main/PLATFORMS.md)
+[Compare the provider tests](https://github.com/oomny-nl/.github/blob/main/RESULTS.md)
 
 IAM 2027 · Trends 1, 4, 6, 7 · [Apache-2.0](LICENSE)

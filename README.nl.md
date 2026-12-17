@@ -2,13 +2,13 @@
 
 # Mag de assistent nog een notitie opslaan?
 
-[English](README.md) · [Alle demo’s](https://github.com/oomny-nl/identity-2027/blob/main/README.nl.md)
+[English](README.md) · [Alle demo’s](https://github.com/oomny-nl/.github/blob/main/profile/README.nl.md)
 
 Een medewerker en een assistent openen hetzelfde dossier. De werkplek vereist een herbeoordeling. Controleer hoeveel notities na herstel en uitdiensttreding zijn opgeslagen.
 
-[Bekijk de dossierdemo · 64 s](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.mp4) · [Lees de stappen](https://github.com/oomny-nl/identity-2027/blob/main/walkthroughs/identity-dynamic.nl.json)
+[Bekijk de dossierdemo · 64 s](walkthroughs/identity-dynamic.nl.mp4) · [Lees de stappen](walkthroughs/identity-dynamic.nl.md)
 
-![De stappen van de lokale proef · identity-dynamic](walkthrough.nl.gif)
+[![De stappen van de lokale proef · identity-dynamic](walkthrough.nl.gif)](walkthroughs/identity-dynamic.nl.mp4)
 
 ## Zelf klikken
 
@@ -76,6 +76,6 @@ handtekening van het ID-token en de MFA-claim.
 De schrijfopdracht hierboven wordt lokaal geweigerd. Een risicowijziging tijdens
 een actieve cloudsessie en handhaving in Azure Container Apps staan nog open.
 
-[Bekijk de metingen en beperkingen](https://github.com/oomny-nl/identity-2027/blob/main/PLATFORMS.nl.md)
+[Vergelijk de leveranciersproeven](https://github.com/oomny-nl/.github/blob/main/RESULTS.nl.md)
 
 IAM 2027 · Trends 1, 4, 6, 7 · [Apache-2.0](LICENSE)
