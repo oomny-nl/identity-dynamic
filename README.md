@@ -64,8 +64,14 @@ Conditional Access **What If** matched the report-only policy at high risk.
 It skipped the policy at low and medium risk. On 16 December 2026, both
 Identity Protection queries (`riskyUsers` and `riskDetections`) returned HTTP 200.
 
-The blocked write above runs locally. We still need to test a risk change during
-a live session, enforcement in Azure Container Apps and Okta Adaptive MFA.
+## What did Okta enforce?
+
+Okta classified both sign-ins as high risk. With the app rule set to Low,
+the catch-all rule allowed access. With the rule set to High, Okta challenged
+the user and verified a passkey. The client verified the signed ID token and MFA claim.
+
+The blocked write above runs locally. A risk change during an active cloud session
+and enforcement in Azure Container Apps remain untested.
 
 [See the measurements and limitations](https://github.com/oomny-nl/identity-2027/blob/main/PLATFORMS.md)
 

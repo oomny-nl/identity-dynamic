@@ -66,9 +66,15 @@ De regel stond in rapportagemodus. Bij laag en gemiddeld risico sloeg Microsoft
 de regel over. Op 16 december 2026 gaven beide API’s van Identity Protection
 (`riskyUsers` en `riskDetections`) HTTP 200.
 
-De schrijfopdracht hierboven wordt lokaal geweigerd. We moeten nog testen hoe de
-applicatie in Azure Container Apps reageert als het risico tijdens een echte sessie
-verandert. Ook de proef met Okta Adaptive MFA staat nog open.
+## Wat deed Okta bij hoog risico?
+
+Okta beoordeelde beide aanmeldingen als hoog risico. Toen de appregel voor laag
+risico gold, gaf de vangnetregel toegang. Toen de appregel voor hoog risico gold,
+vroeg Okta om een passkey en keurde die goed. De client controleerde de
+handtekening van het ID-token en de MFA-claim.
+
+De schrijfopdracht hierboven wordt lokaal geweigerd. Een risicowijziging tijdens
+een actieve cloudsessie en handhaving in Azure Container Apps staan nog open.
 
 [Bekijk de metingen en beperkingen](https://github.com/oomny-nl/identity-2027/blob/main/PLATFORMS.nl.md)
 
